@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login - ShopKart</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <div class="auth-container">
+
+            <h1>Welcome Back</h1>
+
+
+            {% if error %}
+            <p class="error">{{error}}</p>
+            {% endif %}
+
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <label>Email</label>
+
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+
+                <label>Password</label>
+
+                <input type="password" name="password" placeholder="Enter password" required>
+
+
+                <button type="submit">
+                    Login
+                </button>
+
+
+            </form>
+
+
+
+            <p>
+                New user?
+                <a href="/">Create Account</a>
+            </p>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
